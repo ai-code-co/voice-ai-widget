@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepak Test Visas Services — Canada Immigration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #07071a;
+      color: #e0e0f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ---- Animated gradient background ---- */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 10%, rgba(108,99,255,.14) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 80%, rgba(72,52,212,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(162,155,254,.05) 0%, transparent 60%);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ---- Nav ---- */
+    nav {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 52px;
+      border-bottom: 1px solid rgba(108,99,255,.12);
+      background: rgba(7,7,26,.8);
+      backdrop-filter: blur(16px);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #6c63ff, #4834d4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 16px rgba(108,99,255,.4);
+    }
+    .nav-logo-text {
+      display: flex; flex-direction: column;
+    }
+    .nav-logo-name {
+      font-size: 15px; font-weight: 800;
+      background: linear-gradient(135deg, #a29bfe, #6c63ff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -.2px; line-height: 1.1;
+    }
+    .nav-logo-tag {
+      font-size: 9px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: #5555aa;
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      color: #8888bb; text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #e0e0f0; }
+    .nav-cta {
+      background: linear-gradient(135deg, #6c63ff, #4834d4) !important;
+      color: #fff !important; padding: 9px 22px !important;
+      border-radius: 10px; font-weight: 700 !important;
+      font-size: 13px !important;
+      box-shadow: 0 3px 16px rgba(108,99,255,.5);
+      transition: box-shadow .2s, transform .2s !important;
+    }
+    .nav-cta:hover { box-shadow: 0 6px 24px rgba(108,99,255,.65) !important; transform: translateY(-1px) !important; }
+
+    /* ---- Hero ---- */
+    .hero {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      padding: 88px 24px 72px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(108,99,255,.12);
+      border: 1px solid rgba(108,99,255,.28);
+      border-radius: 100px;
+      padding: 7px 18px;
+      font-size: 12px; font-weight: 700; letter-spacing: .8px;
+      color: #a29bfe; text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .hero-eyebrow-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #6c63ff;
+      animation: pulse-dot 2s infinite;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 6vw, 66px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, #fff 20%, #a29bfe 55%, #6c63ff 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .canada-flag { font-size: .85em; vertical-align: middle; }
+
+    .hero-sub {
+      max-width: 580px; font-size: 17px; line-height: 1.75;
+      color: #7777aa; margin-bottom: 48px;
+    }
+    .hero-sub strong { color: #a29bfe; }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 52px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #6c63ff, #4834d4);
+      color: #fff; text-decoration: none;
+      padding: 15px 34px; border-radius: 12px;
+      font-size: 15px; font-weight: 700;
+      box-shadow: 0 4px 24px rgba(108,99,255,.5);
+      transition: transform .2s, box-shadow .2s;
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.15) 0%, transparent 60%);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(108,99,255,.65); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(108,99,255,.35); color: #a29bfe;
+      text-decoration: none; padding: 15px 28px; border-radius: 12px;
+      font-size: 15px; font-weight: 600;
+      background: rgba(108,99,255,.06);
+      transition: background .2s, border-color .2s;
+    }
+    .btn-secondary:hover { background: rgba(108,99,255,.14); border-color: rgba(108,99,255,.6); }
+
+    /* Trust badges */
+    .trust-row {
+      display: flex; align-items: center; gap: 24px;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 12.5px; font-weight: 600; color: #5555aa;
+    }
+    .trust-item .icon { font-size: 15px; }
+
+    /* ---- Stats ---- */
+    .stats-bar {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center;
+      border-top: 1px solid rgba(108,99,255,.1);
+      border-bottom: 1px solid rgba(108,99,255,.1);
+      background: rgba(108,99,255,.04);
+    }
+    .stat {
+      padding: 30px 52px; text-align: center;
+      border-right: 1px solid rgba(108,99,255,.1);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-size: 30px; font-weight: 900;
+      background: linear-gradient(135deg, #fff, #a29bfe);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    }
+    .stat-label { font-size: 12px; color: #5555aa; font-weight: 600; margin-top: 3px; letter-spacing: .3px; }
+
+    /* ---- Services ---- */
+    .section {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 80px auto;
+      padding: 0 24px;
+    }
+    .section-eyebrow {
+      text-align: center; font-size: 11px; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #6c63ff; margin-bottom: 10px;
+    }
+    .section-title {
+      text-align: center; font-size: clamp(24px, 3.5vw, 38px);
+      font-weight: 800; letter-spacing: -.5px; margin-bottom: 14px; line-height: 1.2;
+    }
+    .section-sub {
+      text-align: center; color: #5555aa; font-size: 15px;
+      max-width: 520px; margin: 0 auto 52px; line-height: 1.6;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(108,99,255,.12);
+      border-radius: 18px;
+      padding: 28px 26px;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(108,99,255,.3), transparent);
+      opacity: 0; transition: opacity .25s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: rgba(108,99,255,.35); box-shadow: 0 12px 40px rgba(108,99,255,.1); }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(108,99,255,.25), rgba(72,52,212,.15));
+      border: 1px solid rgba(108,99,255,.22);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 18px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .card-desc { font-size: 13.5px; color: #6666aa; line-height: 1.65; }
+    .card-badge {
+      display: inline-block; margin-top: 14px;
+      background: rgba(108,99,255,.15); border: 1px solid rgba(108,99,255,.3);
+      color: #a29bfe; font-size: 11px; font-weight: 700;
+      padding: 4px 12px; border-radius: 100px; letter-spacing: .4px;
+    }
+
+    /* ---- Process steps ---- */
+    .process-steps { display: flex; flex-direction: column; gap: 12px; max-width: 700px; margin: 0 auto; }
+    .process-step {
+      display: flex; gap: 18px; align-items: flex-start;
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(108,99,255,.1);
+      border-radius: 14px; padding: 20px 22px;
+    }
+    .process-num {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #6c63ff, #4834d4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #fff;
+      box-shadow: 0 4px 12px rgba(108,99,255,.4);
+    }
+    .process-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .process-desc  { font-size: 13px; color: #6666aa; line-height: 1.5; }
+
+    /* ---- CTA Strip ---- */
+    .cta-strip {
+      position: relative; z-index: 1;
+      margin: 0 24px 100px; border-radius: 22px;
+      background: linear-gradient(135deg, rgba(108,99,255,.18) 0%, rgba(72,52,212,.14) 100%);
+      border: 1px solid rgba(108,99,255,.25);
+      padding: 64px 36px; text-align: center;
+      max-width: 900px; margin-left: auto; margin-right: auto;
+      overflow: hidden;
+    }
+    .cta-strip::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(108,99,255,.6), transparent);
+    }
+    .cta-strip::after {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 240px; height: 240px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,.2), transparent 70%);
+      pointer-events: none;
+    }
+    .cta-strip h2 { font-size: clamp(22px, 3vw, 34px); font-weight: 900; margin-bottom: 14px; letter-spacing: -.5px; }
+    .cta-strip p  { font-size: 15px; color: #8888bb; margin-bottom: 32px; line-height: 1.65; }
+    .cta-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+    /* ---- Footer ---- */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 28px;
+      border-top: 1px solid rgba(108,99,255,.08);
+      font-size: 13px; color: #33334a;
+    }
+    footer span { color: #4444aa; }
+
+    /* ---- Keyframes ---- */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(1.35); }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 640px) {
+      nav { padding: 14px 18px; }
+      .nav-links { display: none; }
+      .stats-bar { flex-wrap: wrap; }
+      .stat { padding: 20px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========== NAV =========== -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-icon">🛂</div>
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">Deepak Test Visas</div>
+        <div class="nav-logo-tag">CICC Licensed · Canada Immigration</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#">Services</a>
+      <a href="#">About Us</a>
+      <a href="#">Success Stories</a>
+      <a href="#">Contact</a>
+      <a href="#" class="nav-cta">Free Assessment →</a>
+    </div>
+  </nav>
+
+  <!-- =========== HERO =========== -->
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      #1 CICC Licensed Immigration Company — India
+    </div>
+
+    <h1 class="hero-title">
+      Your Canadian Dream <span class="canada-flag">🇨🇦</span><br>
+      <span class="grad-text">Starts Here</span>
+    </h1>
+
+    <p class="hero-sub">
+      Trusted by <strong>1,000+ families</strong> to navigate Canada's immigration system.
+      Talk to our AI assessment officer <strong>Medha</strong> — get your qualification score in 2 minutes.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">🎤 Start Free Voice Assessment</a>
+      <a href="#" class="btn-secondary">📄 Learn About PR Process ↗</a>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item"><span class="icon">✅</span> CICC Licensed</div>
+      <div class="trust-item"><span class="icon">🏆</span> 1000+ Settled Families</div>
+      <div class="trust-item"><span class="icon">🔒</span> 100% Confidential</div>
+      <div class="trust-item"><span class="icon">💬</span> Free Consultation</div>
+    </div>
+  </section>
+
+  <!-- =========== STATS =========== -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num">1,000+</div>
+      <div class="stat-label">Families Settled</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Visa Success Rate</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5★</div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+  </div>
+
+  <!-- =========== SERVICES =========== -->
+  <section class="section">
+    <div class="section-eyebrow">What We Offer</div>
+    <h2 class="section-title">Complete Canada Immigration Services</h2>
+    <p class="section-sub">From assessment to landing — we handle every step of your Canadian immigration journey.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🏠</div>
+        <div class="card-title">Permanent Residency (PR)</div>
+        <div class="card-desc">Express Entry, PNP, Family Sponsorship — we build the strongest possible profile to maximize your CRS score.</div>
+        <div class="card-badge">Most Popular</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <div class="card-title">Student Visa</div>
+        <div class="card-desc">Study permit applications, DLI selection, SDS program eligibility, and post-graduation work permit planning.</div>
+        <div class="card-badge">High Approval Rate</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <div class="card-title">Work Visa</div>
+        <div class="card-desc">LMIA-based work permits, intra-company transfers, and employer-specific permits across all provinces.</div>
+        <div class="card-badge">Fast Processing</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">👨‍👩‍👧</div>
+        <div class="card-title">Family Sponsorship</div>
+        <div class="card-desc">Reunite with your spouse, children, or parents in Canada through the family class sponsorship program.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <div class="card-title">Profile Assessment</div>
+        <div class="card-desc">Detailed CRS score calculation, gap analysis, and personalised roadmap to reach your target score.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <div class="card-title">AI Voice Assessment</div>
+        <div class="card-desc">Talk to Medha, our AI officer, right now. Get an instant eligibility check — no forms, no waiting.</div>
+        <div class="card-badge">Try it →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== HOW IT WORKS =========== -->
+  <section class="section" style="margin-top: 0;">
+    <div class="section-eyebrow">The Process</div>
+    <h2 class="section-title">From Assessment to Arrival in 4 Steps</h2>
+    <p class="section-sub">Our CICC-licensed consultants guide you at every milestone.</p>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-num">1</div>
+        <div>
+          <div class="process-title">Free Voice Assessment (2 minutes)</div>
+          <div class="process-desc">Speak to Medha (AI officer) using the widget in the bottom-right. She'll evaluate your profile instantly.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">2</div>
+        <div>
+          <div class="process-title">Consultation with a Licensed Expert</div>
+          <div class="process-desc">A CICC-licensed consultant reviews your profile in depth and builds your personalised immigration strategy.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">3</div>
+        <div>
+          <div class="process-title">Document Preparation & Submission</div>
+          <div class="process-desc">We prepare, review, and submit a flawless application — maximising approval chances.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">4</div>
+        <div>
+          <div class="process-title">Approval & Landing Support</div>
+          <div class="process-desc">Visa approval, COPR, and post-landing guidance to get you settled comfortably in Canada.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== CTA STRIP =========== -->
+  <div class="cta-strip">
+    <h2>Check Your Canada Eligibility — Right Now 🇨🇦</h2>
+    <p>
+      Medha, our AI virtual assessment officer, is waiting. Click the mic button at<br>
+      the bottom-right corner and find out if you qualify — in under 2 minutes.
+    </p>
+    <div class="cta-btns">
+      <a href="#" class="btn-primary">🎤 Start Voice Assessment</a>
+      <a href="#" class="btn-secondary">📞 Book a Call Instead</a>
+    </div>
+  </div>
+
+  <!-- =========== FOOTER =========== -->
+  <footer>
+    © 2025 <span>Deepak Test Visas Services</span> · India's #1 CICC Licensed Immigration Company ·
+    All rights reserved
+    <br><br>
+    <button onclick="
+      ['vai_done','vai_gone','vai_lead','vai_go'].forEach(k => {
+        localStorage.removeItem(k); sessionStorage.removeItem(k);
+      });
+      location.reload();
+    " style="
+      margin-top:6px; padding:7px 18px; border-radius:8px; border:1px solid rgba(108,99,255,.35);
+      background:rgba(108,99,255,.1); color:#a29bfe; font-size:12px; font-weight:600;
+      cursor:pointer; font-family:inherit; transition:background .2s;
+    " onmouseover="this.style.background='rgba(108,99,255,.22)'"
+       onmouseout="this.style.background='rgba(108,99,255,.1)'">
+      🔄 Reset Widget Demo
+    </button>
+  </footer>
+
+  <!-- ✅ Voice AI Widget -->
+  <link rel="stylesheet" href="styles.css">
+  <script src="widget.js"></script>
+
+</body>
+</html>

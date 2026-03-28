@@ -1,0 +1,453 @@
+/* ============================================================
+   Voice AI Widget — styles.css  v2.0 (Premium Glassmorphism)
+   ============================================================ */
+
+/* ---------- Reset / Base ---------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent:         #6c63ff;
+  --accent-light:   #a29bfe;
+  --accent-dark:    #4834d4;
+  --accent-glow:    rgba(108, 99, 255, 0.35);
+  --bg-glass:       rgba(14, 12, 32, 0.72);
+  --bg-header:      rgba(20, 18, 45, 0.85);
+  --bg-body:        rgba(12, 10, 28, 0.6);
+  --bg-bubble-ai:   rgba(30, 28, 60, 0.75);
+  --bg-bubble-us:   linear-gradient(135deg, #6c63ff, #4834d4);
+  --text-primary:   #eeeeff;
+  --text-muted:     #8888bb;
+  --border:         rgba(108, 99, 255, 0.22);
+  --border-bright:  rgba(108, 99, 255, 0.5);
+  --shadow-widget:  0 32px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(108,99,255,.15),
+                    inset 0 1px 0 rgba(255,255,255,.06);
+  --radius:         22px;
+  --radius-sm:      12px;
+  --transition:     .38s cubic-bezier(.4, 0, .2, 1);
+  --font:           'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Widget Launcher (FAB) ------------------------- */
+#vai-launcher {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  box-shadow: 0 4px 28px var(--accent-glow), 0 0 0 0 rgba(108,99,255,.4);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: vai-pop .55s cubic-bezier(.34, 1.56, .64, 1) both;
+  transition: transform .2s, box-shadow .2s;
+}
+#vai-launcher:hover {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 8px 40px rgba(108,99,255,.65), 0 0 0 6px rgba(108,99,255,.12);
+}
+#vai-launcher:active { transform: scale(.96); }
+#vai-launcher svg { width: 28px; height: 28px; fill: #fff; pointer-events: none; }
+
+.vai-badge {
+  position: absolute;
+  top: -2px; right: -2px;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: #2ed573;
+  border: 2.5px solid #0d0c20;
+  animation: vai-badge-pulse 2.5s infinite;
+}
+
+/* ---------- Widget Panel ---------------------------------- */
+#vai-panel {
+  position: fixed;
+  bottom: 108px;
+  right: 28px;
+  z-index: 9998;
+  width: 370px;
+  max-height: 600px;
+  border-radius: var(--radius);
+  background: var(--bg-glass);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-widget);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom right;
+  font-family: var(--font);
+
+  opacity: 0;
+  transform: scale(.82) translateY(24px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+}
+#vai-panel.vai-open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: all;
+}
+
+/* Subtle inner border highlight */
+#vai-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(255,255,255,.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Header ---------------------------------------- */
+.vai-header {
+  position: relative; z-index: 1;
+  background: var(--bg-header);
+  backdrop-filter: blur(20px);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* AI Avatar circle */
+.vai-header-avatar {
+  position: relative;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #9b59b6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(108,99,255,.25), 0 4px 16px rgba(108,99,255,.4);
+  animation: vai-avatar-glow 3s ease-in-out infinite alternate;
+}
+/* Ripple around avatar when listening */
+.vai-header-avatar.listening::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: vai-ripple 1.2s ease-out infinite;
+}
+
+.vai-header-info { flex: 1; min-width: 0; }
+.vai-header-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: .2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vai-header-subtitle {
+  font-size: 11px; color: var(--text-muted); margin-top: 2px;
+  display: flex; align-items: center; gap: 4px;
+}
+.vai-status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #2ed573; flex-shrink: 0;
+  animation: vai-blink 3s infinite;
+}
+
+.vai-close-btn {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  line-height: 0;
+  transition: color .2s, background .2s;
+  flex-shrink: 0;
+}
+.vai-close-btn:hover { color: var(--text-primary); background: rgba(255,255,255,.12); }
+.vai-close-btn svg { width: 16px; height: 16px; }
+
+/* ---------- Chat body ------------------------------------- */
+.vai-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative; z-index: 1;
+  scroll-behavior: smooth;
+}
+.vai-body::-webkit-scrollbar { width: 4px; }
+.vai-body::-webkit-scrollbar-track { background: transparent; }
+.vai-body::-webkit-scrollbar-thumb { background: rgba(108,99,255,.2); border-radius: 4px; }
+.vai-body::-webkit-scrollbar-thumb:hover { background: rgba(108,99,255,.4); }
+
+/* ---------- Bubbles --------------------------------------- */
+.vai-bubble {
+  max-width: 85%;
+  padding: 10px 13px 10px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  word-break: break-word;
+  animation: vai-bubble-in .3s cubic-bezier(.34, 1.3, .64, 1) both;
+}
+.vai-bubble.ai {
+  background: var(--bg-bubble-ai);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-top-left-radius: 4px;
+  align-self: flex-start;
+}
+.vai-bubble.user {
+  background: var(--bg-bubble-us);
+  box-shadow: 0 4px 16px rgba(108,99,255,.3);
+  border-top-right-radius: 4px;
+  align-self: flex-end;
+}
+.vai-bubble a { color: var(--accent-light); }
+.vai-bubble strong { color: #fff; font-weight: 700; }
+
+.vai-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 5px;
+  opacity: .7;
+}
+.vai-bubble.user .vai-label { color: rgba(255,255,255,.6); }
+
+/* Typing-effect cursor */
+.vai-typing-cursor::after {
+  content: '▋';
+  animation: vai-cursor-blink .7s step-end infinite;
+  color: var(--accent-light);
+  font-size: 12px;
+}
+
+/* ---------- Typing dots indicator ------------------------- */
+.vai-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 13px;
+  background: var(--bg-bubble-ai);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  border-top-left-radius: 4px;
+  align-self: flex-start;
+  animation: vai-bubble-in .3s ease both;
+}
+.vai-typing span {
+  width: 7px; height: 7px;
+  background: var(--accent-light);
+  border-radius: 50%;
+  animation: vai-dot-bounce .9s infinite ease-in-out;
+}
+.vai-typing span:nth-child(2) { animation-delay: .15s; }
+.vai-typing span:nth-child(3) { animation-delay: .30s; }
+
+/* ---------- Footer ---------------------------------------- */
+.vai-footer {
+  position: relative; z-index: 1;
+  background: var(--bg-header);
+  border-top: 1px solid var(--border);
+  padding: 12px 14px;
+  flex-shrink: 0;
+}
+
+/* Mic listening bar */
+.vai-mic-bar {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px 0 8px;
+}
+.vai-mic-bar.active { display: flex; }
+
+.vai-mic-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(108,99,255,.15);
+  border: 2px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  animation: vai-mic-pulse 1.2s ease-in-out infinite;
+}
+.vai-mic-text {
+  font-size: 12px; color: var(--accent-light);
+  font-weight: 600; letter-spacing: .4px;
+}
+.vai-wave { display: flex; align-items: center; gap: 3px; }
+.vai-wave span {
+  display: block; width: 3px; border-radius: 3px;
+  background: var(--accent);
+  animation: vai-wave-bar .75s ease-in-out infinite;
+}
+.vai-wave span:nth-child(1) { height:  8px; animation-delay: 0s;   }
+.vai-wave span:nth-child(2) { height: 14px; animation-delay: .1s;  }
+.vai-wave span:nth-child(3) { height: 20px; animation-delay: .2s;  }
+.vai-wave span:nth-child(4) { height: 14px; animation-delay: .3s;  }
+.vai-wave span:nth-child(5) { height:  8px; animation-delay: .4s;  }
+
+/* ---------- Buttons --------------------------------------- */
+.vai-btn-row { display: flex; gap: 8px; }
+.vai-btn {
+  flex: 1;
+  padding: 11px 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 700;
+  font-family: var(--font);
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .2s, opacity .15s;
+}
+.vai-btn:active { transform: scale(.97); }
+
+.vai-btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(108,99,255,.5);
+  position: relative; overflow: hidden;
+}
+.vai-btn-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+.vai-btn-primary:hover { box-shadow: 0 6px 28px rgba(108,99,255,.7); transform: translateY(-1px); }
+.vai-btn-primary:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; transform: none; }
+
+.vai-btn-secondary {
+  background: rgba(255,255,255,.06);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.vai-btn-secondary:hover { background: rgba(255,255,255,.1); color: var(--text-primary); border-color: var(--border-bright); }
+
+/* ---------- Resume Popup ---------------------------------- */
+#vai-resume-popup {
+  position: fixed; inset: 0;
+  z-index: 99999;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(8px);
+  animation: vai-fade-in .3s ease both;
+}
+.vai-popup-card {
+  background: rgba(18, 16, 40, 0.9);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  max-width: 330px; width: 90%;
+  text-align: center;
+  box-shadow: 0 40px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(108,99,255,.12);
+  animation: vai-pop .42s cubic-bezier(.34, 1.56, .64, 1) both;
+  position: relative; overflow: hidden;
+}
+.vai-popup-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(108,99,255,.6), transparent);
+}
+.vai-popup-icon { font-size: 42px; margin-bottom: 16px; }
+.vai-popup-title {
+  font-size: 17px; font-weight: 800;
+  color: var(--text-primary); margin-bottom: 10px;
+  font-family: var(--font);
+}
+.vai-popup-sub {
+  font-size: 13px; color: var(--text-muted);
+  margin-bottom: 26px; line-height: 1.6;
+  font-family: var(--font);
+}
+.vai-popup-btns { display: flex; gap: 10px; }
+.vai-popup-btns .vai-btn { padding: 12px 0; font-size: 13.5px; }
+
+/* ---------- Toast ----------------------------------------- */
+.vai-toast {
+  position: fixed;
+  bottom: 112px; right: 28px;
+  z-index: 99997;
+  background: rgba(255, 71, 87, 0.95);
+  backdrop-filter: blur(8px);
+  color: #fff; font-size: 13px; font-weight: 600;
+  padding: 10px 16px; border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(255,71,87,.4);
+  animation: vai-toast-in .3s ease both;
+  max-width: 280px; line-height: 1.4;
+  font-family: var(--font);
+}
+.vai-toast.vai-toast-out { animation: vai-toast-out .3s ease forwards; }
+
+/* ---------- Keyframes ------------------------------------- */
+@keyframes vai-pop {
+  from { opacity: 0; transform: scale(.7) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes vai-fade-in {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes vai-bubble-in {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes vai-dot-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .5; }
+  30%           { transform: translateY(-7px); opacity: 1; }
+}
+@keyframes vai-mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(108,99,255,.6); }
+  50%      { box-shadow: 0 0 0 12px rgba(108,99,255,0); }
+}
+@keyframes vai-wave-bar {
+  0%, 100% { transform: scaleY(.4); opacity: .6; }
+  50%      { transform: scaleY(1.4); opacity: 1; }
+}
+@keyframes vai-blink {
+  0%, 100% { opacity: 1; } 50% { opacity: .3; }
+}
+@keyframes vai-badge-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46,213,115,.5); }
+  50%      { transform: scale(1.15); box-shadow: 0 0 0 5px rgba(46,213,115,0); }
+}
+@keyframes vai-toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes vai-toast-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(8px); }
+}
+@keyframes vai-avatar-glow {
+  from { box-shadow: 0 0 0 3px rgba(108,99,255,.25), 0 4px 16px rgba(108,99,255,.3); }
+  to   { box-shadow: 0 0 0 4px rgba(108,99,255,.45), 0 4px 24px rgba(108,99,255,.55); }
+}
+@keyframes vai-ripple {
+  0%   { transform: scale(1); opacity: .7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes vai-cursor-blink {
+  0%, 100% { opacity: 1; } 50% { opacity: 0; }
+}
+
+/* ---------- Responsive ------------------------------------ */
+@media (max-width: 420px) {
+  #vai-panel   { width: calc(100vw - 24px); right: 12px; bottom: 86px; }
+  #vai-launcher { right: 12px; bottom: 14px; }
+}
